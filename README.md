@@ -4,24 +4,20 @@ Java-only YouTube player signature deciphering and `n` transforms for Android (m
 no QuickJS, JNI, WebView, network client, or JS engine.
 Original source: [MetrolistGroup/quackjs](https://github.com/MetrolistGroup/quackjs).
 
-## Install with JitPack
+## Install
+
+Published to Maven Central as `io.github.morpheapp:quackjs-java`.
+Versions up to 0.1.4 are on GitHub Packages as `app.morphe:quackjs-java`.
 
 ```kotlin
-// settings.gradle.kts, alongside your existing repositories (PAT required):
+// settings.gradle.kts
 dependencyResolutionManagement {
     repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/MorpheApp/registry")
-            credentials {
-                username = providers.gradleProperty("gpr.user").getOrElse(System.getenv("GITHUB_ACTOR"))
-                password = providers.gradleProperty("gpr.key").getOrElse(System.getenv("GITHUB_TOKEN"))
-            }
-        }
+        mavenCentral()
     }
 }
-// KMP commonMain dependencies:
-implementation("app.morphe:quackjs-java:0.1.4")
+// build.gradle.kts, with the latest version from Maven Central:
+implementation("io.github.morpheapp:quackjs-java:<version>")
 ```
 
 Targets: Android (min SDK 26).
